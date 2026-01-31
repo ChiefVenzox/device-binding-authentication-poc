@@ -146,6 +146,11 @@ appsettings.*.json
 *.sqlite
 *.sqlite3
 
+# License and key files
+*.key
+*.lic
+*.license
+
 # Publish profiles
 Properties/PublishProfiles/
 
