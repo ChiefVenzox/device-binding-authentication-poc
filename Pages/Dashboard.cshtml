@@ -1,0 +1,232 @@
+@page
+@model LicensingSecurityPOC.Pages.DashboardModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Device Binding POC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-message {
+            color: #4a5568;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #38ef7d;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .info-value {
+            color: #4a5568;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .security-badge {
+            display: inline-block;
+            background: #38ef7d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background: #c53030;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .security-info {
+            background: #fff5f5;
+            border: 1px solid #fc8181;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .security-info h3 {
+            color: #c53030;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .security-info p {
+            color: #742a2a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .btn-admin {
+            background: #805ad5;
+            color: white;
+        }
+
+        .btn-admin:hover {
+            background: #6b46c1;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="success-icon">?</div>
+        <h1>Welcome, @Model.Username!</h1>
+        <p class="welcome-message">You are on a Trusted Device</p>
+        
+        <div class="security-badge">?? Device Authenticated</div>
+
+        <div class="info-card">
+            <div class="info-row">
+                <span class="info-label">Username:</span>
+                <span class="info-value">@Model.Username</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Device ID:</span>
+                <span class="info-value">@Model.DeviceId?.Substring(0, 20)...</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Login Time:</span>
+                <span class="info-value">@DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Security Status:</span>
+                <span class="info-value" style="color: #38ef7d; font-weight: bold;">AUTHORIZED</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            @if (Model.Username == "admin")
+            {
+                <a href="/AdminUserManagement" class="btn btn-admin">?? Kullanýcý Yönetimi</a>
+            }
+            <button class="btn btn-info" onclick="showDeviceInfo()">?? Device Info</button>
+            <form method="post" style="display: inline;">
+                <button type="submit" class="btn btn-logout">?? Logout</button>
+            </form>
+        </div>
+
+        <div class="security-info">
+            <h3>?? Security Notice</h3>
+            <p>
+                This account is now bound to your current device. If you try to login from another 
+                device (phone, tablet, different browser, etc.), access will be denied even with 
+                correct credentials. This demonstrates hardware/device-level authentication security.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showDeviceInfo() {
+            const deviceId = '@Model.DeviceId';
+            const storedDeviceId = localStorage.getItem('device_id');
+            
+            alert(
+                '?? DEVICE INFORMATION\n\n' +
+                'Full Device ID:\n' + deviceId + '\n\n' +
+                'Stored in localStorage: ' + (storedDeviceId === deviceId ? '? Match' : '? Mismatch') + '\n\n' +
+                'This ID is unique to your browser on this device.'
+            );
+        }
+    </script>
+</body>
+</html>
